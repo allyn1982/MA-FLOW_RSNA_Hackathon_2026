@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MA-FLOW: Multi-Agentic Framework for Logistical Optimization of Breast Screening Workflow | RSNA</title>
+<style>
+:root{font:16px/1.5 Inter,system-ui,sans-serif;color:#18292d;background:#edf3f1;--line:#dce7e3;--green:#126650;--muted:#49615d}*{box-sizing:border-box}body{margin:0}header{background:#102f2c;color:#fff;padding:22px max(5vw,20px);display:flex;justify-content:space-between;align-items:center;gap:16px}header strong{letter-spacing:.13em;font-size:.85rem}header span{color:#b9dfd3;font-size:.875rem}main{max-width:1440px;margin:auto;padding:42px max(5vw,20px)}h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.02;letter-spacing:-.05em;margin:0 0 12px}h2{margin:4px 0 8px;font-size:1.45rem;letter-spacing:-.025em}h3{margin:20px 0 8px}.muted,p{color:var(--muted)}p{margin:0 0 16px}.hero{display:flex;justify-content:space-between;align-items:end;gap:16px}.stats,.columns{display:grid;gap:16px;margin-top:24px}.stats{grid-template-columns:repeat(3,1fr)}.columns{grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);align-items:start}.card,.stat{background:white;border:1px solid var(--line);border-radius:16px;padding:24px}.stat b{display:block;font-size:2rem;color:var(--green)}.stat span,.eyebrow{font-size:.875rem;font-weight:650;letter-spacing:.035em;color:var(--muted)}.eyebrow{color:var(--green);text-transform:uppercase}button,select{font:inherit;border:1px solid #91aaa3;border-radius:8px;background:white;color:#174d41;padding:8px 12px;cursor:pointer}button:hover{background:#e3f3ed}button.primary{background:var(--green);color:white;border-color:var(--green)}button.primary:hover{background:#0e503e}button[aria-pressed=true]{background:#d9efe7;border-color:var(--green);font-weight:700}button:focus-visible,select:focus-visible{outline:3px solid #2887a0;outline-offset:2px}table{border-collapse:collapse;text-align:left;width:100%;min-width:460px}th,td{padding:12px 8px;border-bottom:1px solid var(--line)}th{font-size:.875rem;color:var(--muted)}.scroll{overflow:auto}.tag{background:#eef3f2;border-radius:20px;padding:3px 8px;font-size:.875rem;white-space:nowrap;display:inline-block}.elevated{background:#fff0da;color:#784809}.panel{background:#f0f7f4;border-radius:10px;padding:16px;margin-top:18px}.panel p:last-child{margin:0}.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.candidate{border-top:1px solid var(--line);padding:12px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}.candidate div span{display:block;color:var(--muted);font-size:.875rem}.site{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-top:1px solid var(--line)}.wide{margin-top:16px}.log{margin:8px 0 0;padding-left:22px}.log li{padding:4px 0}.site span:last-child{text-align:right}footer{margin-top:20px;color:var(--muted);font-size:.875rem}@media(max-width:900px){.columns{grid-template-columns:1fr}}@media(max-width:540px){.card,.stat{padding:14px}.hero{align-items:start;flex-direction:column}.stats{gap:6px}.stat span{font-size:.875rem}header{align-items:start}}
+.site-group{border-top:1px solid var(--line);padding:9px 0}.site-group summary{cursor:pointer}.site-group summary span{margin-left:10px;color:var(--muted);font-size:.875rem}.site-group meter{width:100%;height:8px;accent-color:var(--green);display:block;margin:7px 0}
+
+.workflow{margin:16px 0 20px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#f4f8f6}
+.workflow ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:0}
+.workflow li{position:relative;min-width:0;padding:9px 4px;text-align:center;background:white;border:1px solid #dce7e3;border-radius:8px;color:#174d41;font-size:.875rem;font-weight:650;line-height:1.3}
+.workflow li+li:before{content:"";position:absolute;right:100%;top:50%;width:17px;border-top:1px solid #749c91}
+.workflow li+li:after{content:"";position:absolute;right:calc(100% + 2px);top:calc(50% - 3px);width:5px;height:5px;border-top:1px solid #749c91;border-right:1px solid #749c91;transform:rotate(45deg)}
+.workflow li:last-child{background:#e4f2ec;border-color:#b2d2c6}
+.symbol{display:grid;place-items:center;width:30px;height:30px;margin:0 auto 5px;border-radius:8px;background:#e5f1ec;color:#126650;font-size:1.15rem;line-height:1}
+.workflow li:last-child .symbol{background:#cde7db}
+@media(max-width:400px){.workflow{padding:8px}.workflow ol{gap:10px}.workflow li+li:before{width:11px}}
+.impact-banner{display:flex;align-items:center;gap:16px;margin:16px 0;padding:12px 16px;background:#e4f2ec;border-radius:10px;color:#174d41}.impact-banner strong{font-size:2.25rem;line-height:1}.impact-table{min-width:660px}.impact-table th:first-child{width:36%}.impact-star{color:#80530a;white-space:nowrap}.impact-table td:last-child{font-weight:700;color:var(--green)}.impact details{margin-top:14px}.impact summary{cursor:pointer;color:var(--green);font-weight:650}.impact details p{margin:8px 0}.impact-link{display:inline-block;color:var(--green);font-weight:650}
+.intro{margin-top:18px;text-align:left}.intro h2{font-size:1.15rem}
+.overview-figure{margin:24px 0 0;padding:22px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.overview-figure figcaption{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.overview-figure figcaption strong{font-size:1.25rem}
+.patient-example{margin:18px 0;text-align:left}.patient-example strong{color:#174d41}
+.overview-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;list-style:none;margin:0;padding:0}
+.overview-steps li{position:relative;padding:14px;border-radius:10px;background:#edf6f2;border:1px solid #cfe4db}
+.overview-steps li+li::before{content:"→";position:absolute;right:calc(100% + 3px);top:calc(50% - .75em);font-weight:700;color:var(--green)}
+.overview-steps li.decision{background:#fff4e2;border-color:#ebd4a6}
+.overview-steps li.decision .eyebrow{color:#784809}
+.overview-steps .overview-icon{margin:0 0 8px;width:36px;height:36px;font-size:1.3rem;background:#d7ece3}.overview-steps .decision .overview-icon{background:#f7e4c1;color:#784809}
+.overview-steps strong,.overview-steps small{display:block;margin-top:4px}
+.overview-steps small{font-size:.875rem;color:var(--muted)}
+@media(max-width:820px){.overview-steps{grid-template-columns:1fr;gap:18px}.overview-steps li+li::before{content:"↓";right:auto;left:calc(50% - .5em);top:auto;bottom:100%;line-height:18px}}
+.dashboard-links{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+.demo-jump{display:inline-block;padding:8px 14px;border-radius:8px;background:var(--green);color:white;font-weight:700;text-decoration:none}
+.demo-jump:hover{background:#0e503e}.demo-jump:focus-visible{outline:3px solid #2887a0;outline-offset:2px}
+.demo-nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:28px;padding:20px clamp(16px,3vw,28px);border-radius:16px;background:#103d34;color:white;scroll-margin-top:16px}
+.demo-nav h2{margin:0 0 4px;font-size:clamp(1.5rem,3vw,2rem)}
+.demo-nav p{margin:0;color:#cce9df}
+.demo-nav button{border-color:#cce9df;white-space:nowrap}
+.demo-nav+.stats{margin-top:12px}
+
+.dashboard-brand{display:inline-flex;align-items:center;gap:9px}
+.awareness-ribbon{position:relative;display:inline-block;flex:none;width:22px;height:26px}
+.awareness-ribbon::before{content:"";position:absolute;left:5px;top:1px;width:12px;height:13px;border:4px solid #ff91bd;border-bottom:0;border-radius:10px 10px 3px 3px}
+.awareness-ribbon::before{box-sizing:border-box}
+.awareness-ribbon::after,.awareness-ribbon i{content:"";position:absolute;left:9px;top:8px;width:5px;height:18px;transform-origin:50% 25%;clip-path:polygon(0 0,100% 0,100% 100%,45% 88%,0 100%)}
+.awareness-ribbon i{background:#df4d8a;transform:rotate(-32deg)}
+.awareness-ribbon::after{background:#ff91bd;transform:rotate(32deg)}
+.workflow-illustration{display:block;width:88%;margin:20px auto 0;color:var(--green);font-weight:650}.workflow-illustration img{display:block;width:100%;height:auto;margin-bottom:8px;border:1px solid var(--line);border-radius:10px}
+.orchestrator{margin:0 0 14px;padding:10px 14px;border-radius:8px;background:#163e65;color:#fff}
+ .overview-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.overview-group{display:grid;grid-template-rows:auto 1fr;position:relative;min-width:0}
+.overview-group h3{margin:0 0 10px;padding:8px 12px;border-radius:8px;background:#e4eef8;color:#163e65;font-size:1rem}
+.routing-phase h3{background:#d9efe7;color:#174d41}
+.routing-phase .overview-steps li:first-child::before{content:"→";position:absolute;right:calc(100% + 3px);top:calc(50% - .75em);font-weight:700;color:var(--green)}
+@media(max-width:820px){.overview-groups{grid-template-columns:1fr}.routing-phase .overview-steps li:first-child::before{content:none}}
+@media(max-width:820px){.workflow-illustration{width:100%}}
+.intro-points{margin:8px 0 16px;padding-left:22px;color:var(--muted)}.intro-points li+li{margin-top:6px}
+.dashboard-title{text-align:center}
+.impact-results-toggle{margin-top:10px;padding:4px 0;border:0;background:transparent;color:var(--green);font-weight:650;text-decoration:underline}
+</style>
+<header><strong class="dashboard-brand"><span class="awareness-ribbon" role="img" aria-label="Breast cancer awareness ribbon"><i aria-hidden="true"></i></span>RSNA 2026 HACKATHON</strong><span>Synthetic data · Simulation</span></header>
+<main>
+<h1 class="dashboard-title">MA-FLOW: Multi-Agentic Framework for Logistical Optimization of Breast Screening Workflow</h1>
+<p class="patient-example"><strong>Example.</strong> A patient comes in for a routine screening mammogram. The radiologist sees an area that needs a closer look and requests more images. The clinic can take those images today, but its radiologist is busy. MA-FLOW finds a radiologist at another site who can review the new images while the patient is still at the clinic.</p>
+<section class="intro" aria-labelledby="intro-title"><h2 id="intro-title">About MA-FLOW</h2><ul class="intro-points"><li><strong>(A) Risk-stratified screening.</strong> The risk assessment agent uses clinical and imaging risk scores to prioritize mammograms. A breast radiologist decides whether more imaging is needed.</li><li><strong>(B) Resource routing.</strong> If more imaging is needed, the routing agent checks site capacity and radiologists’ availability and years of experience to help patients complete their workup in one visit.</li><li><strong>Orchestrator agent.</strong> Coordinates screening review and same-day diagnostic routing.</li></ul></section>
+<div class="dashboard-links"><a class="demo-jump" href="#interactive-demo">Try the interactive demo</a><a class="impact-link" href="#impact">See simulated impact</a></div>
+<figure id="workflow-overview" class="overview-figure" aria-labelledby="overview-caption">
+<figcaption id="overview-caption"><strong>From screening to same-day diagnostic workup</strong></figcaption>
+<p class="orchestrator"><strong>Orchestrator agent</strong> coordinates risk assessment, radiologist review, and routing.</p>
+<div class="overview-groups">
+<section class="overview-group" aria-labelledby="screening-phase">
+<h3 id="screening-phase">(A) Risk-Stratified Screening</h3>
+<ol class="overview-steps">
+<li><span class="symbol overview-icon" aria-hidden="true">▤</span><span class="eyebrow">Risk assessment agent</span><strong>Prioritize screening exams</strong><small>Use clinical and imaging risk scores.</small></li>
+<li class="decision"><span class="symbol overview-icon" aria-hidden="true">⊕</span><span class="eyebrow">Breast radiologist</span><strong>Review the mammogram</strong><small>Decide if more imaging is needed.</small></li>
+</ol>
+</section>
+<section class="overview-group routing-phase" aria-labelledby="routing-phase">
+<h3 id="routing-phase">(B) Resource Routing</h3>
+<ol class="overview-steps" start="3">
+<li><span class="symbol overview-icon" aria-hidden="true">▦</span><span class="eyebrow">Resource routing agent</span><strong>Find a same-day reader</strong><small>Check availability, years of experience, and site capacity.</small></li>
+<li class="decision"><span class="symbol overview-icon" aria-hidden="true">✓</span><span class="eyebrow">Assigned radiologist</span><strong>Confirm and read remotely</strong><small>The patient stays at their imaging site.</small></li>
+</ol>
+</section>
+</div>
+<a class="workflow-illustration" href="risk-stratified-screening-and-resource-routing.png" target="_blank" rel="noopener">
+<img src="risk-stratified-screening-and-resource-routing.png" width="1755" height="896" alt="Multi-agent workflow diagram. The orchestrator coordinates risk assessment, radiologist review, and routing across imaging centers. The routing agent compares radiologists’ availability and years of experience.">
+<span>Open workflow figure at full size</span>
+</a>
+</figure>
+<section class="card wide impact" id="impact" aria-labelledby="impact-title">
+<span class="eyebrow">Synthetic simulation</span><h2 id="impact-title">Impact on clinical care</h2>
+<p id="impact-cohort"></p>
+<p id="impact-takeaway"></p>
+<div class="impact-banner"><strong id="impact-avoided"></strong><span><b>fewer modeled return visits per day vs. local-only</b><br><span id="impact-total"></span></span></div>
+<div class="scroll"><table class="impact-table"><thead><tr><th scope="col">Outcome</th><th scope="col">No same-day care</th><th scope="col">Local readers only (same-day care)</th><th scope="col">MA-FLOW (same-day care, all site readers)</th></tr></thead><tbody id="impact-metrics"></tbody></table></div>
+<details><summary>View daily outcomes and assumptions</summary>
+<p>A fixed seed generates 5–11 cases each day with varying sites, risk flags and screening completion times. The same cases go through both workflows. Reader availability and diagnostic capacity repeat each day, with bookings reset each morning. Reviews begin at 10:20 and take five minutes each. The usual queue is first-come, first-served. The agent queue prioritizes by imaging and clinical risk.</p>
+<p>The no same-day care baseline assumes every patient returns for a later visit. Same-day clinic wait is unavailable for that baseline. Each matched 30-minute slot is assumed accepted and completed that day. An unmatched case is modeled as one return visit. Wait is measured from the end of screening to the start of diagnostic imaging. The average uses patients who complete a same-day workup in both scenarios.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Clinic day</th><th scope="col">No same-day care</th><th scope="col">Local-only same-day</th><th scope="col">Five-site same-day</th><th scope="col">Return visits avoided vs. local-only</th></tr></thead><tbody id="impact-cases"></tbody></table></div>
+<button class="impact-results-toggle" id="impact-results-toggle" type="button" aria-controls="impact-cases" aria-expanded="false">Show all 365 days</button>
+</details></section>
+<div class="demo-nav" id="interactive-demo">
+<div><h2>Interactive workflow demo</h2><p>Select a screening case below, then record a radiologist’s assessment to try cross-site routing.</p></div>
+<button id="reset">Reset demo</button>
+</div>
+<section class="stats" id="stats" aria-label="Workflow counts"></section>
+<div class="columns">
+<section class="card"><span class="eyebrow">Agent 1</span><h2>Screening worklist</h2><p>Select an exam and record the simulated radiologist assessment.</p><figure class="workflow" aria-label="Screening prioritization workflow"><ol><li><span class="symbol" aria-hidden="true">▥</span>Imaging + clinical risk</li><li><span class="symbol" aria-hidden="true">≡</span>Rank worklist</li><li><span class="symbol" aria-hidden="true">✓</span>Radiologist reviews</li></ol></figure><div class="scroll"><table><thead><tr><th>Case / site</th><th>Imaging risk</th><th>Tyrer–Cuzick</th><th>Status</th></tr></thead><tbody id="queue"></tbody></table></div><div id="review"></div></section>
+<section class="card"><span class="eyebrow">Agent 2</span><h2>Cross-site reader assignment</h2><p>Match the site’s diagnostic window with a qualified reader’s calendar.</p><figure class="workflow" aria-label="Cross-site assignment workflow"><ol><li><span class="symbol" aria-hidden="true">+</span>Additional imaging ordered</li><li><span class="symbol" aria-hidden="true">▦</span>Match five-site calendars</li><li><span class="symbol" aria-hidden="true">✓</span>Reader confirms</li></ol></figure><div id="routing"></div><h3>Site workload</h3><p>Booked reader time from 10:00 to noon. Expand a site to see free windows.</p><div id="calendars"></div></section>
+</div>
+<section class="card wide"><h2>Workflow activity</h2><ol id="activity" class="log"></ol><div id="announcement" role="status" class="muted"></div></section>
+<footer>
+<h2>Notes</h2>
+<ul>
+<li><strong>Imaging risk.</strong> Deep learning models such as Mirai analyze screening mammograms to estimate the chance of developing breast cancer over the next one to five years. <a href="https://pubmed.ncbi.nlm.nih.gov/33504648/">Mirai study</a></li>
+<li><strong>Tyrer–Cuzick risk.</strong> Also called the IBIS model, it estimates 10-year and lifetime breast cancer risk using factors such as age, family history, reproductive history, and breast density. <a href="https://www.cancer.gov/types/breast/hp/breast-ovarian-genetics-pdq">NCI risk model overview</a></li>
+</ul>
+<section aria-labelledby="prior-studies">
+<h2 id="prior-studies">Previous studies from our group</h2>
+<ul>
+<li>Lin Y, et al. <a href="https://www.sciencedirect.com/science/article/pii/S1546144024010068">Risk-Stratified Screening: A Simulation Study of Scheduling Templates on Daily Mammography Recalls</a>. <cite>J Am Coll Radiol.</cite> 2025.</li>
+<li>Lin Y, et al. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13061406/">Modeling Workflow, Operational, and Financial Implications of AI-Enabled Same-Day Diagnostic Follow-Up for Screening Mammograms</a>. <cite>Proc SPIE Int Soc Opt Eng.</cite> 2026.</li>
+<li>Lin Y, et al. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12099379/">Integrating AI into Clinical Workflows: A Simulation Study on Implementing AI-aided Same-day Diagnostic Testing Following an Abnormal Screening Mammogram</a>. <cite>AMIA Annu Symp Proc.</cite> 2025.</li>
+<li>Lin Y, et al. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11141813/">Using Discrete Event Simulation to Design and Assess an AI-aided Workflow for Same-day Diagnostic Testing of Women Undergoing Breast Screening</a>. <cite>AMIA Jt Summits Transl Sci Proc.</cite> 2024.</li>
+</ul>
+</section>
+</footer>
+</main>
+<script src="app.js"></script>
+</html>
