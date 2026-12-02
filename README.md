@@ -23,7 +23,7 @@ MA-FLOW helps breast imaging teams coordinate same-day diagnostic workups after 
 The browser runs a reproducible Monte Carlo workflow simulation with rule-based scheduling. It models **2,971 synthetic BI-RADS 0 cases requiring additional imaging** over **365 clinic days** across **five sites with 15 fictional radiologists**. A fixed seed varies the case volume, risk flags, sites, and screening completion times. Reader calendars and site capacity repeat daily. The simulation treats a matched 30-minute slot as a completed same-day workup and an unmatched case as a return visit.
 
 | Outcome | No same-day care | Local readers only | MA-FLOW |
-| --- | ---: | ---: | ---: |
+| :--- | :--- | :--- | :--- |
 | Same-day workups | 0 | 1,443 | 2,207 |
 | Modeled return visits | 2,971 | 1,528 | 764 |
 | Mean in-clinic wait for the 1,264 patients seen same-day in both scheduling workflows | — | 48.4 min | 51.8 min |
