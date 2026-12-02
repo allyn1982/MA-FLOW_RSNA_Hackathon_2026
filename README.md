@@ -11,6 +11,8 @@ RSNA 2026 Hackathon
 
 MA-FLOW helps breast imaging teams coordinate same-day diagnostic workups after screening mammography. The **risk assessment agent** prioritizes screening exams for review using imaging and Tyrer–Cuzick risk flags. A **breast radiologist** decides whether additional imaging is needed. The **orchestrator** then hands eligible requests to the **resource routing agent**, which looks for a qualified reader whose availability overlaps with the patient site's diagnostic capacity. It favors the earliest slot and uses years of experience to break ties. The patient stays at their original site while the assigned radiologist reads remotely.
 
+![MA-FLOW workflow showing risk-stratified screening, breast radiologist review, and cross-site resource routing](screening-dashboard/dist/risk-stratified-screening-and-resource-routing.png)
+
 ## Try it
 
 1. In the interactive demo, select **RSNA-103**.
