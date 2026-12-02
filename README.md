@@ -41,4 +41,3 @@ In the simulation, MA-FLOW avoided **764 return visits** compared with local-onl
 Open [screening-dashboard/dist/index.html](screening-dashboard/dist/index.html) in a browser. The dashboard uses HTML, CSS, and vanilla JavaScript and requires no build step or backend.
 
 - [app.js](screening-dashboard/dist/app.js) implements the worklist, reader matching, and impact simulation.
-- [demo.py](demo.py) is the original command-line prototype. Run it with `python3 demo.py`.
