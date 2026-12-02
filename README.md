@@ -7,6 +7,8 @@ RSNA 2026 Hackathon
 
 [Open the published dashboard](https://rsna-screening-operations-2026.allyn1982.chatgpt.site/) · [Try the interactive demo](https://rsna-screening-operations-2026.allyn1982.chatgpt.site/#interactive-demo)
 
+[Watch the narrated 60-second walkthrough](https://rsna-screening-operations-2026.allyn1982.chatgpt.site/walkthrough.html)
+
 ## What it does
 
 MA-FLOW helps breast imaging teams coordinate same-day diagnostic workups after screening mammography. The **risk assessment agent** prioritizes screening exams for review using imaging and Tyrer–Cuzick risk flags. A **breast radiologist** decides whether additional imaging is needed. The **orchestrator** then hands eligible requests to the **resource routing agent**, which looks for a qualified reader whose availability overlaps with the patient site's diagnostic capacity. It favors the earliest slot and uses years of experience to break ties. The patient stays at their original site while the assigned radiologist reads remotely.
